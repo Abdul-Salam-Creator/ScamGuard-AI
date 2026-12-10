@@ -1,0 +1,1 @@
+"""ScamGuard backend application package."""
