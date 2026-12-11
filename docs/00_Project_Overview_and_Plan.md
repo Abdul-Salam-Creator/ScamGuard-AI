@@ -82,5 +82,5 @@ These are recommended next steps, not commitments or already implemented feature
 - [Technical requirements](./02_TRD.md)
 - [UI/UX brief](./03_UIUX_Brief.md)
 - [Backend schema](./04_Backend_Schema.md)
-- [High-level design](./05_HLD.md)
+- [High-level design](./ScamGuard_HLD.md)
 - [Low-level design](./06_LLD.md)

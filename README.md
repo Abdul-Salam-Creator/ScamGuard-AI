@@ -32,7 +32,7 @@ The FastAPI backend and Windows setup instructions are in [backend/README.md](./
 - [Technical requirements (TRD)](./docs/02_TRD.md)
 - [UI/UX brief](./docs/03_UIUX_Brief.md)
 - [Backend schema](./docs/04_Backend_Schema.md)
-- [High-level design (HLD)](./docs/05_HLD.md)
+- [High-level design (HLD)](./docs/ScamGuard_HLD.md)
 - [Low-level design (LLD)](./docs/06_LLD.md)
 
 ## Public deployment
