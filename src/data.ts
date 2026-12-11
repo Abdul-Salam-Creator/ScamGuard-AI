@@ -26,7 +26,8 @@ function isHistoryItem(value: unknown): value is HistoryItem {
     && ["SAFE", "SUSPICIOUS", "UNCERTAIN"].includes(String(item.classification))
     && (item.confidence === null || typeof item.confidence === "number")
     && (item.source === "SMS" || item.source === "WhatsApp")
-    && typeof item.createdAt === "string";
+    && typeof item.createdAt === "string"
+    && Number.isFinite(Date.parse(item.createdAt));
 }
 
 export function saveHistory(item: HistoryItem): void {
@@ -35,5 +36,15 @@ export function saveHistory(item: HistoryItem): void {
 }
 
 export function formatTime(value: string): string {
-  return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return "Date unavailable";
+  return new Intl.DateTimeFormat(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    second: "2-digit",
+    timeZoneName: "short",
+  }).format(date);
 }

@@ -33,13 +33,14 @@ export function Scanner({ notify }: { notify: (message: string, type?: ToastMess
     setError("");
     setResult(null);
     setHistorySaved(false);
+    const analyzedAt = new Date().toISOString();
     setLoading(true);
     try {
       const analysis = await analyzeMessage(text);
       setResult(analysis);
       try {
         if (localStorage.getItem("scamguard-retain-history") !== "false") {
-          saveHistory({ id: crypto.randomUUID(), classification: analysis.classification, confidence: analysis.confidence, source, createdAt: new Date().toISOString() });
+          saveHistory({ id: crypto.randomUUID(), classification: analysis.classification, confidence: analysis.confidence, source, createdAt: analyzedAt });
           setHistorySaved(true);
         }
       } catch {

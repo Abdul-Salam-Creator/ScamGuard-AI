@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronRight, Fingerprint, LockKeyhole, MessageSquareText, ScanLine, Shield, ShieldAlert, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Brand } from "../components/Brand";
+import { ThemeToggle } from "../components/ThemeToggle";
 
 const featureCards = [
   { icon: ScanLine, title: "Clarity, not guesswork", text: "Get a clear assessment of suspicious messages, with the reasoning behind every result." },
@@ -12,7 +13,7 @@ const featureCards = [
 export function Landing() {
   return (
     <div className="landing">
-      <nav className="landing-nav"><Brand /><div className="landing-links"><a href="#how-it-works">How it works</a><a href="#why-scamguard">Why ScamGuard</a></div><Link to="/app" className="nav-cta">Open dashboard <ArrowUpRight size={15} /></Link></nav>
+      <nav className="landing-nav"><Brand /><div className="landing-links"><a href="#how-it-works">How it works</a><a href="#why-scamguard">Why ScamGuard</a></div><div className="landing-nav-actions"><ThemeToggle /><Link to="/app" className="nav-cta">Open dashboard <ArrowUpRight size={15} /></Link></div></nav>
       <section className="hero-section">
         <div className="hero-grid" />
         <div className="hero-content">
