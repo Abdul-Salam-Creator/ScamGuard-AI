@@ -25,6 +25,16 @@ Set `VITE_API_BASE_URL` to change the API base URL (the `/analyze` path is appen
 
 The FastAPI backend and Windows setup instructions are in [backend/README.md](./backend/README.md). Run it from `backend/` with `uvicorn app.main:app --reload --host 127.0.0.1 --port 8000`. Classification can use a trusted local model via `CLASSIFIER_PATH` or OpenAI/Groq via `CLASSIFIER_PROVIDER=openai` or `groq`.
 
+## Project documentation
+
+- [Project overview and plan](./docs/00_Project_Overview_and_Plan.md)
+- [Product requirements (PRD)](./docs/01_PRD.md)
+- [Technical requirements (TRD)](./docs/02_TRD.md)
+- [UI/UX brief](./docs/03_UIUX_Brief.md)
+- [Backend schema](./docs/04_Backend_Schema.md)
+- [High-level design (HLD)](./docs/05_HLD.md)
+- [Low-level design (LLD)](./docs/06_LLD.md)
+
 ## Public deployment
 
 The frontend is configured for Vercel at the repository root; the FastAPI backend has a Railway Dockerfile in `backend/`. Deploy the frontend from the repository root and the backend with Railway's root directory set to `/backend`. Set the frontend's `VITE_API_BASE_URL` to `https://<railway-domain>/api/v1`. In Railway, set `FRONTEND_URL` and `CORS_ORIGINS` to the deployed Vercel origin. Configure secrets such as `LLM_API_KEY` in the hosting provider's environment settings, never in committed files.
